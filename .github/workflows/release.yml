@@ -23,16 +23,16 @@ jobs:
         id: version
         run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
 
-      - name: Upload to Chrome Web Store
-        uses: mna/chrome-webstore-upload-action@v2
-        with:
-          refresh-token: ${{ secrets.CHROME_REFRESH_TOKEN }}
-          client-id: ${{ secrets.CHROME_CLIENT_ID }}
-          client-secret: ${{ secrets.CHROME_CLIENT_SECRET }}
-          file-path: dist/countdown-extension-${{ steps.version.outputs.version }}.zip
-          publish: true
-
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: dist/countdown-extension-${{ steps.version.outputs.version }}.zip
+
+      - name: Upload & Publish to Chrome Web Store
+        uses: SamVerschueren/chrome-webstore-upload-action@v4
+        with:
+          zipPath: dist/countdown-extension-${{ steps.version.outputs.version }}.zip
+          extensionId: ${{ secrets.CWS_EXTENSION_ID }}
+          clientId: ${{ secrets.CHROME_CLIENT_ID }}
+          clientSecret: ${{ secrets.CHROME_CLIENT_SECRET }}
+          refreshToken: ${{ secrets.CHROME_REFRESH_TOKEN }}
