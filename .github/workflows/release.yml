@@ -29,7 +29,7 @@ jobs:
           files: dist/countdown-extension-${{ steps.version.outputs.version }}.zip
 
       - name: Upload to Chrome Web Store
-        uses: cardinalby/webext-buildtools-chrome-webstore-upload-action@v2
+        uses: cardinalby/webext-buildtools-chrome-webstore-upload-action@1.0.11
         with:
           zipFilePath: dist/countdown-extension-${{ steps.version.outputs.version }}.zip
           extensionId: ${{ secrets.CWS_EXTENSION_ID }}
