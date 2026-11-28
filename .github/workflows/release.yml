@@ -28,10 +28,10 @@ jobs:
         with:
           files: dist/countdown-extension-${{ steps.version.outputs.version }}.zip
 
-      - name: Upload & Publish to Chrome Web Store
-        uses: SamVerschueren/chrome-webstore-upload-action@v4
+      - name: Upload to Chrome Web Store
+        uses: cardinalby/webext-buildtools-chrome-webstore-upload-action@v2
         with:
-          zipPath: dist/countdown-extension-${{ steps.version.outputs.version }}.zip
+          zipFilePath: dist/countdown-extension-${{ steps.version.outputs.version }}.zip
           extensionId: ${{ secrets.CWS_EXTENSION_ID }}
           clientId: ${{ secrets.CHROME_CLIENT_ID }}
           clientSecret: ${{ secrets.CHROME_CLIENT_SECRET }}
