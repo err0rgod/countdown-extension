@@ -34,13 +34,17 @@ const include = [
 ];
 
 // Use PowerShell Compress-Archive on Windows, zip elsewhere.
+// Stage files in a temp dir so paths are relative inside the zip.
 const isWindows = process.platform === "win32";
+const stage = join(root, "dist", ".stage");
+mkdirSync(stage, { recursive: true });
 if (isWindows) {
-  const files = include.map(p => `"${join(root, p)}"`).join(",");
-  execSync(
-    `powershell -NoProfile -Command "Compress-Archive -Path ${files} -DestinationPath '${outPath}' -Force"`,
-    { stdio: "inherit" }
-  );
+  execSync(`powershell -NoProfile -Command "Remove-Item -Recurse -Force '${stage}' -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Path '${stage}' | Out-Null"`, { stdio: "inherit" });
+  for (const p of include) {
+    execSync(`powershell -NoProfile -Command "Copy-Item -Recurse -Force '${join(root, p)}' '${stage}'"`, { stdio: "inherit" });
+  }
+  execSync(`powershell -NoProfile -Command "Compress-Archive -Path '${stage}\\\\*' -DestinationPath '${outPath}' -Force"`, { stdio: "inherit" });
+  execSync(`powershell -NoProfile -Command "Remove-Item -Recurse -Force '${stage}'"`, { stdio: "inherit" });
 } else {
   execSync(`cd "${root}" && zip -r "${outPath}" ${include.join(" ")}`, { stdio: "inherit" });
 }
