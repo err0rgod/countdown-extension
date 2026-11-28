@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Countdown — New Tab",
+  "version": "1.0.0",
+  "description": "New Tab page with a fully customizable countdown (date, wallpaper, font, size, placement) plus a separate focus timer.",
+  "permissions": ["storage", "alarms", "notifications", "theme"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "options_page": "settings.html",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Countdown settings",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  }
+}

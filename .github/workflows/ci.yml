@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --check lib/defaults.js
+      - run: node --check lib/countdown.js
+      - run: node --check lib/focus.js
+      - run: node --check lib/store.js
+      - run: node --check lib/settings-ui.js
+      - run: node --check lib/theme.js
+      - run: node --check background.js
+      - run: node --check newtab.js
+      - run: node --check settings.js
+      - run: node tests/run-tests.mjs

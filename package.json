@@ -1,0 +1,10 @@
+{
+  "name": "countdown-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome/Edge New Tab extension: customizable countdown + focus timer.",
+  "scripts": {
+    "test": "node tests/run-tests.mjs",
+    "pack": "node scripts/pack.js"
+  }
+}

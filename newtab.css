@@ -1,0 +1,174 @@
+/* New tab surface + embedded settings panel.
+   Design rules: flat solid surfaces, 1px borders, 6px radius, no gradients
+   in chrome UI (gradient only as a user-chosen wallpaper). */
+
+:root {
+  --bg: #000000;
+  --fg: #f2f2f2;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --scale: 1;
+  --ui-bg: #1c1c1c;
+  --ui-fg: #e8e8e8;
+  --ui-border: #3a3a3a;
+  --ui-accent: #6aa9ff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+}
+
+body[data-wallpaper="gradient"] {
+  background: linear-gradient(160deg, var(--bg), var(--bg2, #2e2e2e));
+}
+
+body[data-wallpaper="image"] {
+  background-size: cover;
+  background-position: center;
+}
+
+/* --- countdown placement grid --- */
+
+#stage {
+  display: grid;
+  height: 100vh;
+  padding: 4vmin;
+}
+
+#stage[data-placement="top-left"]      { place-items: start; justify-items: start; align-items: start; }
+#stage[data-placement="top-center"]    { place-items: start; justify-items: center; align-items: start; }
+#stage[data-placement="top-right"]     { place-items: start; justify-items: end; align-items: start; }
+#stage[data-placement="middle-left"]   { place-items: center; justify-items: start; align-items: center; }
+#stage[data-placement="center"]        { place-items: center; }
+#stage[data-placement="middle-right"]  { place-items: center; justify-items: end; align-items: center; }
+#stage[data-placement="bottom-left"]   { place-items: end; justify-items: start; align-items: end; }
+#stage[data-placement="bottom-center"] { place-items: end; justify-items: center; align-items: end; }
+#stage[data-placement="bottom-right"]  { place-items: end; justify-items: end; align-items: end; }
+
+#stage[data-placement$="-left"]   #countdown { text-align: left; }
+#stage[data-placement$="-center"] #countdown { text-align: center; }
+#stage[data-placement$="-right"]  #countdown { text-align: right; }
+#stage[data-placement="center"]   #countdown { text-align: center; }
+
+#countdown .label {
+  margin: 0 0 0.5em;
+  font-size: calc(1.25rem * var(--scale));
+  opacity: 0.75;
+}
+
+#countdown .time {
+  margin: 0;
+  font-size: calc(5.5rem * var(--scale));
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+#countdown .time.done { opacity: 0.6; }
+
+#countdown .target {
+  margin: 0.5em 0 0;
+  font-size: calc(1rem * var(--scale));
+  opacity: 0.55;
+}
+
+/* --- focus timer chip --- */
+
+.focus-chip {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.focus-chip[data-corner="top-left"]     { top: 16px; left: 16px; }
+.focus-chip[data-corner="top-right"]    { top: 16px; right: 64px; }
+.focus-chip[data-corner="bottom-left"]  { bottom: 16px; left: 16px; }
+.focus-chip[data-corner="bottom-right"] { bottom: 16px; right: 16px; }
+
+.focus-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 3.2em;
+}
+
+.focus-chip[hidden] { display: none; }
+
+.focus-chip.running .focus-time { color: var(--ui-accent); }
+.focus-chip.done .focus-time { color: #6fca7f; }
+
+/* --- buttons & gear --- */
+
+button {
+  font: inherit;
+  color: var(--ui-fg);
+  background: transparent;
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+button:hover { border-color: var(--ui-accent); }
+button:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 1px; }
+
+#settings-gear {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--ui-bg);
+  font-size: 1.1rem;
+  line-height: 1;
+  z-index: 10;
+}
+
+/* --- settings panel --- */
+
+#settings-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: min(380px, 90vw);
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  border-left: 1px solid var(--ui-border);
+  overflow-y: auto;
+  padding: 0 20px 20px;
+  z-index: 20;
+}
+
+#settings-panel[hidden] { display: none; }
+
+#settings-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--ui-bg);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+#settings-panel h2 { margin: 0; font-size: 1.05rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #settings-panel { transition: transform 0.15s ease-out; }
+}
+
+@import url("settings.css");
