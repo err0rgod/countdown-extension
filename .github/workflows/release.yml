@@ -33,6 +33,6 @@ jobs:
         with:
           zipFilePath: dist/countdown-extension-${{ steps.version.outputs.version }}.zip
           extensionId: ${{ secrets.CWS_EXTENSION_ID }}
-          clientId: ${{ secrets.CHROME_CLIENT_ID }}
-          clientSecret: ${{ secrets.CHROME_CLIENT_SECRET }}
-          refreshToken: ${{ secrets.CHROME_REFRESH_TOKEN }}
+          apiClientId: ${{ secrets.CHROME_CLIENT_ID }}
+          apiClientSecret: ${{ secrets.CHROME_CLIENT_SECRET }}
+          apiRefreshToken: ${{ secrets.CHROME_REFRESH_TOKEN }}
